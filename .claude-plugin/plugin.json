@@ -1,0 +1,13 @@
+{
+  "name": "gemini-ui-testing",
+  "version": "0.1.0",
+  "description": "Visual UI testing using Gemini vision and Playwright browser automation",
+  "skills": "./skills/",
+  "mcpServers": {
+    "gemini-ui-testing": {
+      "command": "uv",
+      "args": ["run", "gemini-ui-testing"],
+      "cwd": "${CLAUDE_PLUGIN_ROOT}"
+    }
+  }
+}

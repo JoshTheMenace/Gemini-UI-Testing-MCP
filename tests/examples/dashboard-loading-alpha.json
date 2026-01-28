@@ -1,0 +1,43 @@
+{
+  "name": "Dashboard Loading Flow - Variant Alpha",
+  "description": "Verify the dashboard loading experience completes successfully",
+  "baseUrl": null,
+  "browser": {
+    "type": "chromium",
+    "headless": true,
+    "viewport": { "width": 1280, "height": 720 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "file:///E:/VSCode/Python Projects/Gemini-UI-Testing-MCP/tests/examples/loading-alpha.html"
+    },
+    {
+      "action": "start_recording",
+      "name": "dashboard-loading-alpha"
+    },
+    {
+      "action": "screenshot",
+      "name": "loading-state-alpha"
+    },
+    {
+      "action": "delay",
+      "ms": 3000
+    },
+    {
+      "action": "screenshot",
+      "name": "final-state-alpha"
+    },
+    {
+      "action": "stop_recording"
+    },
+    {
+      "action": "analyze_video",
+      "prompt": "Watch this video carefully from start to finish. Describe exactly what you see happening, paying close attention to anything that seems inconsistent, unexpected, or doesn't flow smoothly.\n\nExamples of issues to watch for (not exhaustive):\n- A loading spinner that freezes or stops animating before content loads\n- Elements that stutter, jump, or behave unexpectedly\n- Unusual delays or pauses in the experience\n- Any text changes that might indicate problems\n\nDescribe the timeline of what happens and note anything that seemed off or could indicate a quality issue."
+    },
+    {
+      "action": "assert_visual",
+      "prompt": "Verify the dashboard loaded successfully and shows statistics including total users, uptime percentage, and response time."
+    }
+  ]
+}

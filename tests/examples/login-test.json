@@ -1,0 +1,56 @@
+{
+  "name": "Login Flow Test",
+  "description": "Verify login page loads and accepts credentials using local HTML files",
+  "baseUrl": null,
+  "browser": {
+    "type": "chromium",
+    "headless": true,
+    "viewport": { "width": 1280, "height": 720 }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "file:///E:/VSCode/Python Projects/Gemini-UI-Testing-MCP/tests/examples/login.html"
+    },
+    {
+      "action": "screenshot",
+      "name": "login-page-initial"
+    },
+    {
+      "action": "assert_visual",
+      "prompt": "Verify the login form has email and password fields with a submit button"
+    },
+    {
+      "action": "type",
+      "selector": "#email",
+      "text": "test@example.com"
+    },
+    {
+      "action": "type",
+      "selector": "#password",
+      "text": "password123"
+    },
+    {
+      "action": "screenshot",
+      "name": "login-page-filled"
+    },
+    {
+      "action": "click",
+      "selector": "button[type='submit']"
+    },
+    {
+      "action": "wait",
+      "condition": "element",
+      "selector": ".dashboard",
+      "timeout": 5000
+    },
+    {
+      "action": "screenshot",
+      "name": "dashboard-after-login"
+    },
+    {
+      "action": "assert_visual",
+      "prompt": "Verify the dashboard loaded successfully with a welcome greeting, stats cards showing projects and tasks, and recent activity section"
+    }
+  ]
+}
