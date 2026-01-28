@@ -9,7 +9,7 @@ A Claude Code plugin for visual UI testing using Gemini vision and Playwright br
 - **JSON Test Files**: Define reusable tests in simple JSON format
 - **Visual Assertions**: Assert UI state using natural language descriptions
 - **Screenshot Comparison**: Compare current UI against baseline screenshots
-- **Video Recording**: Record browser sessions for analysis
+- **Video Recording**: Record browser sessions and analyze with Gemini for animation/UX issues
 
 ## Installation
 
@@ -58,6 +58,24 @@ Use the `/ui-test` command to run a test file:
 /ui-test tests/examples/login-test.json
 ```
 
+### Example Tests
+
+The repository includes several example tests in `tests/examples/`:
+
+| Test File | Description |
+|-----------|-------------|
+| `login-test.json` | Tests a login flow with form filling and navigation |
+| `dashboard-loading-alpha.json` | Tests a loading experience (smooth, successful load) |
+| `dashboard-loading-beta.json` | Tests a loading experience (ends in error state) |
+| `dashboard-loading-gamma.json` | Tests a loading experience (has subtle animation freeze) |
+
+The dashboard loading tests demonstrate video analysis capabilities - they record the loading animation and use Gemini to detect issues like frozen spinners, error states, or UI glitches.
+
+**Run an example:**
+```
+/ui-test tests/examples/dashboard-loading-alpha.json
+```
+
 ### Test File Format
 
 Tests are defined in JSON files:
@@ -97,8 +115,9 @@ Tests are defined in JSON files:
 | `screenshot` | `name?`, `fullPage?`, `selector?` | Capture screenshot |
 | `start_recording` | `name?` | Start video recording |
 | `stop_recording` | - | Stop recording |
-| `assert_visual` | `prompt` | Verify UI with Gemini |
-| `analyze` | `prompt` | Analyze UI with Gemini |
+| `assert_visual` | `prompt` | Verify UI state with Gemini |
+| `analyze` | `prompt` | Analyze screenshot with Gemini |
+| `analyze_video` | `prompt` | Analyze recorded video with Gemini |
 | `compare` | `baseline`, `prompt?` | Compare screenshots |
 
 ### Interactive Testing
@@ -171,10 +190,18 @@ uv run gemini-ui-testing
 ```
 Gemini-UI-Testing-MCP/
 ├── .claude-plugin/plugin.json    # Plugin manifest
-├── .mcp.json                     # MCP server config
 ├── commands/ui-test.md           # /ui-test command
 ├── skills/ui-testing/SKILL.md    # UI testing skill
 ├── tests/examples/               # Example test files
+│   ├── login.html                # Sample login page
+│   ├── dashboard.html            # Sample dashboard page
+│   ├── loading-alpha.html        # Loading page (success)
+│   ├── loading-beta.html         # Loading page (error)
+│   ├── loading-gamma.html        # Loading page (frozen spinner)
+│   ├── login-test.json           # Login flow test
+│   ├── dashboard-loading-alpha.json
+│   ├── dashboard-loading-beta.json
+│   └── dashboard-loading-gamma.json
 └── src/gemini_ui_testing/
     ├── server.py                 # MCP server entry
     ├── config.py                 # Configuration
